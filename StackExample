@@ -1,0 +1,39 @@
+import java.util.*;
+
+public class StackExample {
+    static class Item {
+        String name;
+        int price;
+        int qty;
+        int subtotal;
+
+        public Item(String name, int price, int qty) {
+            this.name = name;
+            this.price = price;
+            this.qty = qty;
+            this.subtotal = price * qty;
+        }
+    }
+
+    public static void main(String[] args) {
+        Stack<Item> stack = new Stack<>();
+
+        stack.push(new Item("Bags", 100000, 2));
+        stack.push(new Item("Hat", 20000, 2));
+
+        System.out.println("=== STACK (Top -> Bottom) ===");
+        int total = 0;
+        int no = 1;
+        for (Item item : stack) {
+            System.out.printf("%-3d %-10s %-7d %-5d %d%n",
+                    no++, item.name, item.price, item.qty, item.subtotal);
+            total += item.subtotal;
+        }
+        System.out.println("Total: " + total);
+
+        System.out.println("\nTop item: " + stack.peek().name);
+
+        stack.pop();
+        System.out.println("Setelah pop, top item: " + stack.peek().name);
+    }
+}
